@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Arquivos de trabalho do download (manifesto, falhas e log)
+catalog-raw/*.json
+catalog-raw/*.log

@@ -1,0 +1,19 @@
+{
+  "name": "wdi-fit-assets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mídia dos exercícios do WDI Fit (GIFs e miniaturas): download, catálogo e servidor de desenvolvimento.",
+  "type": "module",
+  "scripts": {
+    "download": "node scripts/download.mjs",
+    "protect": "node scripts/protect-gifs.mjs",
+    "protect:restore": "node scripts/protect-gifs.mjs --restore",
+    "build": "node scripts/build-catalog.mjs",
+    "build:app": "node scripts/build-catalog.mjs --out ../app.wdi.fit/assets/catalog/catalog.json",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"scripts/**/*-test.mjs\""
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
