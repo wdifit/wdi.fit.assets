@@ -25,7 +25,7 @@ Não tem dependências: só Node.js 22.13 ou mais novo (ver `.nvmrc`).
 
 ```bash
 WDI_SOURCE_URL=<url> npm run download   # baixa GIFs e miniaturas para catalog-raw/ (retomável)
-npm run protect      # GIFs → <hash>.wdig, miniaturas → <hash>.wdip, grava gifs/inventario.wdi
+npm run protect      # GIFs → <hash>.wdig, miniaturas → <hash>.wdip, grava catalog-raw/inventario.wdi
 npm run protect:restore  # desfaz: volta para <id>.gif e <id>.png
 npm run build        # gera catalog/catalog.json a partir de catalog-raw/ e media/
 npm run build:app    # o mesmo, e grava direto em ../app.wdi.fit/assets/catalog/
@@ -37,7 +37,7 @@ npm test             # testes dos scripts (node --test)
 
 Os GIFs de `catalog-raw/gifs` não ficam com o nome do exercício:
 
-1. **Tabela de/para** — `catalog-raw/gifs/inventario.wdi` (texto, formato YAML) liga cada exercício
+1. **Tabela de/para** — `catalog-raw/inventario.wdi` (texto, formato YAML, na mesma pasta que `gifs/` e `thumbs/`) liga cada exercício
    ao arquivo dele:
 
    ```yaml
