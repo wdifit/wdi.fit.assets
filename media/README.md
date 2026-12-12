@@ -1,4 +1,4 @@
-# GIFs próprios do WDI Academia
+# GIFs próprios do WDI Fit
 
 Animações criadas por nós (por exemplo, com IA a partir da nossa modelo) que substituem as
 animações clássicas do catálogo. Quando um exercício tem GIF aqui, a tela do exercício mostra
