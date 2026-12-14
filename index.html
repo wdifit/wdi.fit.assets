@@ -65,6 +65,9 @@
       html {
         scroll-behavior: smooth;
       }
+      section[id] {
+        scroll-margin-top: 64px;
+      }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -455,6 +458,86 @@
         color: var(--muted);
         margin: 0;
         font-size: 1.08rem;
+      }
+
+      /* Vídeo do app */
+      .video-block {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 56px;
+        align-items: center;
+      }
+      .video-text h2 {
+        font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+        margin: 10px 0 14px;
+      }
+      .video-text > p {
+        color: var(--muted);
+        font-size: 1.08rem;
+        margin: 0 0 18px;
+      }
+      .video-frame {
+        position: relative;
+        width: 340px;
+        border-radius: 32px;
+        overflow: hidden;
+        background: var(--navy);
+        box-shadow: 0 30px 60px rgba(10, 27, 47, 0.35);
+        aspect-ratio: 9 / 16;
+      }
+      .video-frame video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .video-play {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        border: 0;
+        padding: 0;
+        background: linear-gradient(transparent 55%, rgba(10, 27, 47, 0.75));
+        cursor: pointer;
+        color: #fff;
+      }
+      .video-play span {
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow:
+          0 0 0 10px rgba(228, 87, 46, 0.25),
+          0 14px 30px rgba(0, 0, 0, 0.35);
+        font-size: 30px;
+        padding-left: 6px;
+        transition: transform 0.15s ease;
+      }
+      .video-play:hover span {
+        transform: scale(1.06);
+      }
+      .video-play small {
+        position: absolute;
+        bottom: 22px;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .video-frame.playing .video-play {
+        display: none;
+      }
+      @media (max-width: 860px) {
+        .video-block {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .video-frame {
+          width: min(340px, 100%);
+          margin: 0 auto;
+          order: -1;
+        }
       }
 
       /* Dores → solução */
@@ -894,6 +977,7 @@
           <span>WDI <em>Fit</em></span>
         </a>
         <nav class="links" aria-label="Seções">
+          <a href="#video">Vídeo</a>
           <a href="#como-funciona">Como funciona</a>
           <a href="#recursos">Recursos</a>
           <a href="#duvidas">Dúvidas</a>
@@ -921,7 +1005,7 @@
               <a class="btn btn-primary" href="#baixar" data-cta="hero"
                 >💪 Quero meu treino grátis</a
               >
-              <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+              <a class="btn btn-ghost" href="#video">▶ Ver o app em 1 minuto</a>
             </div>
             <p class="trust">Sem login e sem e-mail. Seus treinos ficam só no seu celular.</p>
           </div>
@@ -948,6 +1032,40 @@
           <div class="stat"><b>24</b><span>grupos de treinos prontos</span></div>
           <div class="stat"><b>3</b><span>formatos de execução</span></div>
           <div class="stat"><b>0</b><span>cadastros e senhas</span></div>
+        </div>
+      </section>
+
+      <!-- ---------- Vídeo do app ---------- -->
+      <section class="block" id="video">
+        <div class="wrap video-block">
+          <div class="video-text reveal">
+            <span class="eyebrow">Veja o app em ação</span>
+            <h2>Do questionário ao primeiro treino, em menos de 1 minuto</h2>
+            <p>
+              Veja como é escolher seus treinos, definir os dias da semana e treinar com o player
+              contando séries e descansos por você.
+            </p>
+            <ul class="checks">
+              <li>Questionário que indica os treinos certos</li>
+              <li>24 grupos de treinos prontos, para casa ou academia</li>
+              <li>Player com cronômetro e tempo total do treino</li>
+              <li>963 exercícios com animação e passo a passo</li>
+            </ul>
+          </div>
+          <div class="video-frame reveal">
+            <video
+              src="site/video/wdi-fit-apresentacao.mp4"
+              poster="site/video/poster.webp"
+              preload="none"
+              playsinline
+              controls
+              aria-label="Vídeo de apresentação do WDI Fit, com narração"
+            ></video>
+            <button class="video-play" type="button" aria-label="Assistir ao vídeo do WDI Fit">
+              <span aria-hidden="true">▶</span>
+              <small>Assistir · 55 s com som</small>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1414,6 +1532,21 @@
           'Grátis. Sem cadastro. Comece a treinar em menos de 1 minuto.';
       }
 
+      // ---------- Vídeo: o botão grande dá o play (com som); depois ficam os controles nativos ----------
+      const quadro = document.querySelector('.video-frame');
+      const video = quadro.querySelector('video');
+      video.controls = false;
+      quadro.querySelector('.video-play').addEventListener('click', () => {
+        video.controls = true;
+        video.play();
+      });
+      video.addEventListener('play', () => quadro.classList.add('playing'));
+      video.addEventListener('ended', () => {
+        quadro.classList.remove('playing');
+        video.controls = false;
+        video.currentTime = 0;
+      });
+
       // ---------- Animação ao rolar ----------
       const reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
@@ -1438,7 +1571,8 @@
       const final = document.querySelector('#baixar');
       let heroGone = false;
       let finalVisible = false;
-      const updateSticky = () => sticky.classList.toggle('show', heroGone && !finalVisible);
+      let videoVisible = false;
+      const updateSticky = () => sticky.classList.toggle('show', heroGone && !finalVisible && !videoVisible);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => {
           heroGone = !e.isIntersecting;
@@ -1448,6 +1582,14 @@
           finalVisible = e.isIntersecting;
           updateSticky();
         }).observe(final);
+        // Não cobre o player enquanto o vídeo está na tela
+        new IntersectionObserver(
+          ([e]) => {
+            videoVisible = e.isIntersecting;
+            updateSticky();
+          },
+          { threshold: 0.25 },
+        ).observe(quadro);
       }
     </script>
   </body>
