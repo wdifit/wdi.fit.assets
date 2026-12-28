@@ -29,12 +29,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!--
-      Quando o app estiver na App Store, descomente e troque o número pelo id do app
-      (aparece na URL da App Store: .../id1234567890). O Safari passa a mostrar o banner
-      "Abrir / Obter" do iOS no topo da página.
-      <meta name="apple-itunes-app" content="app-id=0000000000" />
-    -->
+    <!-- Banner "Abrir / Obter" do Safari no iPhone (id do app na App Store) -->
+    <meta name="apple-itunes-app" content="app-id=6845556438" />
 
     <style>
       :root {
@@ -152,6 +148,10 @@
       }
       .ios-notice strong {
         display: block;
+      }
+      .ios-notice a {
+        color: #fff;
+        font-weight: 700;
       }
       .ios-notice button {
         flex-shrink: 0;
@@ -963,8 +963,8 @@
       <div class="wrap">
         <img src="site/img/apple-touch-icon.png" alt="" width="40" height="40" />
         <p>
-          <strong>Você está no iPhone 📱</strong>
-          Em breve, o app WDI Fit vai abrir automaticamente quando você acessar esta página.
+          <strong>O WDI Fit já está na App Store 🎉</strong>
+          <a href="https://apps.apple.com/br/app/wdi-fit-treino-e-exerc%C3%ADcios/id6845556438" rel="noopener">Baixe grátis no seu iPhone</a>
         </p>
         <button type="button" aria-label="Fechar aviso" data-close-ios>×</button>
       </div>
@@ -1407,10 +1407,10 @@
               </p>
             </details>
             <details>
-              <summary>Quando o app chega ao meu celular?</summary>
+              <summary>Onde baixo o WDI Fit?</summary>
               <p>
-                O WDI Fit está chegando à App Store e ao Google Play. Salve esta página: assim que
-                ele for lançado, os botões abaixo levam direto para a loja.
+                Já chegou no iPhone: o WDI Fit está na App Store, grátis. A versão para Android
+                está a caminho do Google Play. Salve esta página para baixar assim que sair.
               </p>
             </details>
           </div>
@@ -1454,8 +1454,7 @@
             </a>
           </div>
           <p class="note" data-store-note>
-            O WDI Fit está chegando às lojas. Salve esta página nos favoritos para baixar assim que
-            sair.
+            Disponível na App Store para iPhone. Google Play em breve.
           </p>
         </div>
       </section>
@@ -1484,7 +1483,7 @@
       // ---------- Links das lojas: preencha quando o app for publicado ----------
       // Vazio = mostra "Em breve". Com o link, o botão leva direto para a loja.
       const STORE_LINKS = {
-        ios: '', // ex.: 'https://apps.apple.com/br/app/wdi-fit/id0000000000'
+        ios: 'https://apps.apple.com/br/app/wdi-fit-treino-e-exerc%C3%ADcios/id6845556438',
         android: '', // ex.: 'https://play.google.com/store/apps/details?id=com.wdi.fit'
       };
 
@@ -1529,7 +1528,7 @@
       });
       if (anyStore) {
         document.querySelector('[data-store-note]').textContent =
-          'Grátis. Sem cadastro. Comece a treinar em menos de 1 minuto.';
+          'Grátis no iPhone, sem cadastro. Versão Android em breve.';
       }
 
       // ---------- Vídeo: o botão grande dá o play (com som); depois ficam os controles nativos ----------
